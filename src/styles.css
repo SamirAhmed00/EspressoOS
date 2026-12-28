@@ -1,0 +1,703 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./fonts.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * CafeHub design system — extracted from the approved landing page.
+ * Espresso browns, sand/cream surfaces, sage accent. All colors are oklch tokens.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-4xl: calc(var(--radius) + 22px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand palette */
+  --color-espresso: var(--espresso);
+  --color-coffee: var(--coffee);
+  --color-sand: var(--sand);
+  --color-cream: var(--cream);
+  --color-tint: var(--tint);
+  --color-chip: var(--chip);
+  --color-sage: var(--sage);
+  --color-ink: var(--ink);
+  --color-on-dark: var(--on-dark);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-script: var(--font-hand);
+
+  --shadow-soft: 0 24px 48px -28px color-mix(in oklab, var(--espresso) 22%, transparent),
+    0 6px 16px -10px color-mix(in oklab, var(--espresso) 8%, transparent);
+  --shadow-card: 0 1px 2px color-mix(in oklab, var(--espresso) 6%, transparent),
+    0 8px 24px -16px color-mix(in oklab, var(--espresso) 18%, transparent);
+  --shadow-pop: 0 18px 50px -12px color-mix(in oklab, var(--espresso) 35%, transparent);
+  --shadow-glow: 0 10px 40px color-mix(in oklab, var(--coffee) 35%, transparent);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --espresso: oklch(0.306 0.066 44.2);
+  --primary-deep: oklch(0.218 0.043 45.5);
+  --coffee: oklch(0.54 0.105 55);
+  --sage: oklch(0.642 0.043 113.8);
+  --sand: oklch(0.876 0.061 92.8);
+  --cream: oklch(0.94 0.033 91.7);
+  --tint: oklch(0.967 0.019 80.1);
+  --chip: oklch(0.944 0.027 80.3);
+  --ink: oklch(0.23 0.036 42.4);
+  --on-dark: oklch(0.967 0.026 82.4);
+
+  --background: oklch(0.993 0.004 84);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--espresso);
+  --primary-foreground: var(--on-dark);
+  --secondary: var(--coffee);
+  --secondary-foreground: oklch(0.99 0.01 84);
+  --muted: oklch(0.963 0.017 84.6);
+  --muted-foreground: oklch(0.492 0.02 50.2);
+  --accent: var(--chip);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.576 0.209 29.5);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.025 82.6);
+  --input: oklch(0.883 0.029 82.6);
+  --ring: var(--coffee);
+
+  --success: oklch(0.537 0.087 155.7);
+  --success-soft: oklch(0.95 0.035 155);
+  --warning: oklch(0.555 0.146 49);
+  --warning-soft: oklch(0.956 0.04 75);
+  --danger: oklch(0.576 0.209 29.5);
+  --danger-soft: oklch(0.95 0.03 25);
+  --info: oklch(0.5 0.07 230);
+  --info-soft: oklch(0.95 0.02 230);
+
+  --chart-1: var(--espresso);
+  --chart-2: var(--coffee);
+  --chart-3: var(--sage);
+  --chart-4: oklch(0.78 0.08 85);
+  --chart-5: oklch(0.62 0.06 30);
+
+  --sidebar: var(--primary-deep);
+  --sidebar-foreground: var(--on-dark);
+  --sidebar-primary: var(--coffee);
+  --sidebar-primary-foreground: oklch(0.99 0.01 84);
+  --sidebar-accent: oklch(0.3 0.05 45);
+  --sidebar-accent-foreground: var(--on-dark);
+  --sidebar-border: oklch(0.32 0.04 45);
+  --sidebar-ring: var(--coffee);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.983 0.011 84.6), oklch(0.955 0.024 83.4));
+  --gradient-espresso: linear-gradient(135deg, var(--espresso), var(--primary-deep));
+  --gradient-cream: linear-gradient(180deg, oklch(0.985 0.01 84), var(--tint));
+
+  --font-body: "Sora", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Sora", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Aref Ruqaa", cursive;
+}
+
+html[dir="rtl"] {
+  --font-body: "Cairo", "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Cairo", "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Aref Ruqaa", "Caveat", serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4 {
+    letter-spacing: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Premium scrollbar in the brand palette (dashboard + everywhere). */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--coffee) 65%, var(--sand)) transparent;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--coffee), var(--espresso));
+    border: 2px solid var(--background);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--espresso), var(--primary-deep)); }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
+
+/* ---------- Motion system ---------- */
+@keyframes page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes soft-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes soft-pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes soft-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--coffee) 40%, transparent); }
+  50% { box-shadow: 0 0 0 8px transparent; }
+}
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes meter-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes collapse-down { from { height: 0; opacity: 0; } to { height: var(--radix-collapsible-content-height); opacity: 1; } }
+@keyframes collapse-up { from { height: var(--radix-collapsible-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes row-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes ring-alert {
+  0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); }
+  45% { transform: rotate(8deg); } 60% { transform: rotate(-4deg); }
+}
+
+@keyframes seq-in { from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(2.5px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes seq-in-clear { from { opacity: 0; transform: translateY(26px) scale(0.975); } to { opacity: 1; transform: none; } }
+@keyframes header-in { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes float-y-mirror { 0%, 100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-10px); } }
+@keyframes scroll-drift { from { transform: translateY(26px); } to { transform: translateY(-26px); } }
+@keyframes scroll-drift-mirror { from { transform: scaleX(-1) translateY(26px); } to { transform: scaleX(-1) translateY(-26px); } }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+@utility page-enter { animation: page-enter 480ms var(--ease-premium) both; }
+@utility hero-enter { animation: soft-fade-in 1100ms var(--ease-premium) 120ms both; }
+@utility icon-pop { animation: soft-pop 700ms var(--ease-premium) 150ms both; }
+@utility status-pulse { animation: soft-pulse 2.4s var(--ease-premium) infinite; }
+@utility hero-float-in { animation: rise-in 1000ms var(--ease-premium) 120ms both; }
+@utility chart-reveal { animation: soft-fade-in 600ms var(--ease-premium) both; }
+@utility meter-grow {
+  transform-origin: left;
+  animation: meter-grow 900ms var(--ease-premium) both;
+  transition: width 600ms var(--ease-premium);
+  html[dir="rtl"] & { transform-origin: right; }
+}
+@utility collapsible-anim {
+  overflow: hidden;
+  &[data-state="open"] { animation: collapse-down 280ms var(--ease-premium); }
+  &[data-state="closed"] { animation: collapse-up 220ms var(--ease-premium); }
+}
+@utility float-slow { animation: float-y 7s ease-in-out infinite; }
+@utility float-slow-mirror-rtl {
+  animation: float-y 7s ease-in-out infinite;
+  &:where([dir="rtl"] *) { animation-name: float-y-mirror; }
+}
+@utility float-slower { animation: float-y 9s ease-in-out 1s infinite; }
+@utility float-slower-mirror-rtl {
+  animation: float-y 9s ease-in-out 1s infinite;
+  &:where([dir="rtl"] *) { animation-name: float-y-mirror; }
+}
+@utility bump { animation: bump 420ms var(--ease-premium); }
+@utility row-in { animation: row-in 360ms var(--ease-premium) both; }
+@utility ring-alert { animation: ring-alert 1s ease-in-out; }
+@utility skeleton-shimmer {
+  background: linear-gradient(90deg, var(--muted) 0%, var(--cream) 50%, var(--muted) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@utility hover-lift {
+  transition: transform 420ms var(--ease-premium), box-shadow 420ms var(--ease-premium);
+  @media (hover: hover) {
+    &:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); }
+  }
+}
+@utility press {
+  transition: transform 160ms var(--ease-premium), background-color 200ms, box-shadow 200ms, color 200ms;
+  &:active { transform: scale(0.97); }
+}
+@utility surface-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: var(--shadow-card);
+}
+@utility bg-hero { background: var(--gradient-hero); }
+@utility bg-espresso-gradient { background: var(--gradient-espresso); }
+@utility bg-cream-gradient { background: var(--gradient-cream); }
+@utility text-balance { text-wrap: balance; }
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 80rem) { padding-inline: 2.5rem; }
+}
+@utility flip-rtl {
+  html[dir="rtl"] & { transform: scaleX(-1); }
+}
+
+/* Scroll reveal (driven by <Reveal />) */
+html.js .reveal:not([data-reveal-done]) { opacity: 0; filter: blur(10px); will-change: opacity, transform, filter; }
+html.js .reveal-up:not([data-reveal-done]) { transform: translateY(30px) scale(0.99); }
+html.js .reveal-soft:not([data-reveal-done]) { transform: translateY(16px); }
+html.js .reveal-scale:not([data-reveal-done]) { transform: scale(0.955) translateY(14px); filter: none; }
+html.js .reveal[data-from="top"]:not([data-reveal-done]) { transform: translateY(-28px) scale(0.99); }
+html.js .reveal-scale[data-from="top"]:not([data-reveal-done]) { transform: scale(0.955) translateY(-14px); }
+html.js .reveal[data-revealed="true"]:not([data-reveal-done]) {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition: opacity 750ms var(--ease-premium) var(--reveal-delay, 0ms),
+    transform 750ms var(--ease-premium) var(--reveal-delay, 0ms),
+    filter 750ms var(--ease-premium) var(--reveal-delay, 0ms);
+}
+
+/* Hero entrance: one connected sequence. Text steps (badge, heading, description, buttons) start at first paint;
+   the visuals (.hero-vis) follow once <Hero /> marks the stage ready, i.e. the device pictures are loaded.
+   Only opacity/transform animate, so every element keeps its space and nothing shifts. */
+.hero-seq {
+  animation: seq-in 920ms var(--ease-premium) both;
+  animation-delay: calc(var(--seq, 0) * 165ms + 120ms);
+}
+.hero-vis {
+  animation: seq-in-clear 1250ms var(--ease-premium) both;
+  /* --vis-base is set by <Hero /> when the pictures are ready; 3s is the fallback if the script is slow or off. */
+  animation-delay: calc(var(--vis-base, 3000ms) + var(--seq, 0) * 185ms);
+}
+.hero-vis-fade { animation-name: soft-fade-in; animation-duration: 1450ms; }
+
+/* Landing header joins the same entrance sequence, then stays exactly as designed. */
+.landing-header { animation: header-in 820ms var(--ease-premium) both; }
+.landing-header nav > * { animation: seq-in 820ms var(--ease-premium) both; }
+.landing-header nav > :nth-child(1) { animation-delay: 140ms; }
+.landing-header nav > :nth-child(2) { animation-delay: 260ms; }
+.landing-header nav > :nth-child(3) { animation-delay: 380ms; }
+
+/* Small scroll-linked drift for section decor only (no pinned layout, no design change).
+   Browsers without scroll timelines simply keep the decor still. */
+@supports (animation-timeline: view()) {
+  .scroll-drift {
+    animation: scroll-drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  [dir="rtl"] .scroll-drift.decor-mirror-rtl { animation-name: scroll-drift-mirror; }
+}
+
+/* Language switch: the page softly blurs out, swaps direction/copy, then settles back in. */
+body { transition: opacity 240ms var(--ease-premium), filter 240ms var(--ease-premium); }
+html.lang-switching body { opacity: 0.42; filter: blur(3px); }
+html.lang-switching:has(.landing-hero) body { opacity: 0; }
+
+@keyframes language-old { from { opacity: 1; } to { opacity: 0; } }
+@keyframes language-new { from { opacity: 0; } to { opacity: 1; } }
+html.lang-view-transition::view-transition-old(root) {
+  animation: language-old 380ms ease-in-out both;
+  mix-blend-mode: plus-lighter;
+}
+html.lang-view-transition::view-transition-new(root) {
+  animation: language-new 380ms ease-in-out both;
+  mix-blend-mode: plus-lighter;
+}
+
+/* Auth side panel: appears once with the page. */
+.auth-enter { animation: soft-fade-in 900ms var(--ease-premium) both; }
+.auth-enter-rise { animation-name: seq-in; }
+/* Sign-in side panel: faint dotted field that fades out towards the edges. */
+.auth-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--primary) 22%, transparent) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 45%, #000 20%, transparent 100%);
+}
+
+/* Dashboard cards (Section): appear once when scrolled into view. */
+html.js .section-reveal:not([data-seen]) { opacity: 0; transform: translateY(12px); }
+.section-reveal { transition: opacity 600ms var(--ease-premium) 80ms, transform 600ms var(--ease-premium) 80ms; }
+
+/* Page-to-page cross-fade (router view transitions). */
+::view-transition-old(root) { animation: vt-out 160ms ease both; }
+::view-transition-new(root) { animation: vt-in 340ms var(--ease-premium) both; }
+
+/* Animations always run: no reduced-motion gate, per product decision. */
+
+/* Purely decorative leaves/splashes that bleed off a page edge: mirror them in Arabic so the cut edge
+   stays at the frame. Never use on product photos, cups with logos or UI screenshots. */
+@utility decor-mirror-rtl {
+  &:where([dir="rtl"] *) {
+    transform: scaleX(-1);
+  }
+}
+
+/* Landing hero */
+.landing-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #fff1dc, #f3d9b7);
+  color: var(--primary);
+  animation: landing-intro-exit 600ms ease-in-out both;
+  pointer-events: none;
+}
+html.js .landing-intro { animation-duration: 7200ms; }
+html.js .landing-intro.is-exiting { animation: landing-intro-fade 320ms ease-in-out both; }
+@keyframes landing-intro-fade {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+html.js .landing-hero-stage:not(.is-presented) :is(.hero-seq, .hero-vis) {
+  animation: none;
+  opacity: 0;
+}
+.landing-intro-copy {
+  text-align: center;
+  animation: landing-intro-copy-in 600ms ease-out both;
+}
+.landing-intro-brand {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.2;
+}
+.landing-intro-os { color: var(--coffee); }
+.landing-intro-copy p:not(.landing-intro-brand) {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  margin-top: .4rem;
+}
+@keyframes landing-intro-exit {
+  0%, 86% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@keyframes landing-intro-copy-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.landing-hero .hero-seq {
+  animation-delay: calc(80ms + var(--seq, 0) * 120ms);
+}
+.landing-hero .hero-vis {
+  animation-delay: calc(var(--seq, 0) * 100ms);
+}
+/* Landing text reveals keep images and card surfaces clear. */
+.landing-page [data-motion-offscreen] :is(.float-slow, .float-slower, .float-slow-mirror-rtl, .float-slower-mirror-rtl) {
+  animation-play-state: paused;
+}
+.landing-page > main > section:nth-of-type(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+@media (max-width: 767px) {
+  .landing-page > main > section:nth-of-type(n + 3) {
+    contain-intrinsic-size: auto 950px;
+  }
+}
+html.js .landing-page .reveal:not([data-reveal-done]) {
+  filter: none;
+  will-change: auto;
+}
+html.js .landing-page .reveal[data-revealed="true"]:not([data-reveal-done]) {
+  filter: none;
+  transition: opacity 750ms var(--ease-premium) var(--reveal-delay, 0ms),
+    transform 750ms var(--ease-premium) var(--reveal-delay, 0ms);
+}
+.landing-page .reveal[data-revealed="true"]:not([data-reveal-done]) :is(h2, h3, p) {
+  animation: landing-text-reveal 750ms var(--ease-premium) calc(var(--landing-reveal-delay, var(--reveal-delay, 40ms)) + var(--text-step, 0ms)) both;
+}
+.landing-page .reveal h2 + p,
+.landing-page .reveal h3 + p { --text-step: 160ms; }
+.landing-page .reveal > p:first-child + h2 { --text-step: 120ms; }
+.landing-page .reveal > p:first-child + h2 + p { --text-step: 280ms; }
+@keyframes landing-text-reveal {
+  from {
+    filter: blur(2px);
+    clip-path: inset(0 0 75% 0);
+    opacity: .8;
+  }
+  to {
+    filter: blur(0);
+    clip-path: inset(-.15em -.15em);
+    opacity: 1;
+  }
+}
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 16% 8%, #fff0d8 0%, transparent 46%),
+    radial-gradient(ellipse at 79% 32%, #fff0dc 0%, #f9e6cc 42%, transparent 74%),
+    linear-gradient(145deg, #f2d6b0 0%, #f9e8ce 51%, #f3d9b7 100%);
+}
+.landing-hero:dir(ltr) {
+  background:
+    radial-gradient(ellipse at 84% 8%, #fff0d8 0%, transparent 46%),
+    radial-gradient(ellipse at 21% 32%, #fff0dc 0%, #f9e6cc 42%, transparent 74%),
+    linear-gradient(215deg, #f2d6b0 0%, #f9e8ce 51%, #f3d9b7 100%);
+}
+.landing-hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 1.25rem 0;
+  text-align: center;
+}
+.landing-hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem -1rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #fff5e5 0%, #ffedd6 43%, #fbe7ca 62%, transparent 80%);
+  filter: blur(12px);
+}
+.landing-trust-bar {
+  background: linear-gradient(to bottom, #f3d9b7 0%, #f5dfc3 22px, var(--color-tint) 72px);
+  padding-bottom: 24px;
+}
+.landing-hero-podium {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 96%, rgb(0 0 0 / .72) 100%);
+}
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 12px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(243 217 183 / .42));
+}
+.landing-hero-title {
+  margin-top: 1rem;
+  font-size: clamp(1.85rem, 7.3vw, 3rem);
+  line-height: 1.25;
+}
+.landing-hero-script {
+  margin-top: .25rem;
+  font-size: 1.1em;
+  line-height: 1.4;
+}
+.landing-hero-description {
+  margin: .8rem auto 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 3.8vw, 1.2rem);
+  line-height: 1.65;
+}
+.landing-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  margin-top: .95rem;
+}
+.landing-hero-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.75;
+  margin-top: .25rem;
+  container-type: inline-size;
+}
+.landing-hero-scene img { position: absolute; height: auto; }
+.landing-hero-podium { bottom: 0; inset-inline-end: 0; width: 100%; z-index: 0; }
+.landing-hero-leaves-desktop {
+  display: block;
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: min(18%, 85px);
+  z-index: 1;
+}
+.landing-hero-decor {
+  isolation: isolate;
+  pointer-events: none;
+}
+.landing-hero-decor::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background: radial-gradient(ellipse, rgb(255 247 234 / 0.72) 10%, rgb(255 245 230 / 0.4) 48%, transparent 75%);
+  filter: blur(10px);
+}
+.landing-hero-decor img,
+.landing-hero-scene .landing-hero-decor img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landing-hero-splash,
+.landing-hero-cinnamon {
+  position: absolute;
+  z-index: 3;
+}
+.landing-hero-splash { top: 0; inset-inline-start: 0; width: min(11%, 160px); }
+.landing-hero-cinnamon { bottom: 0; inset-inline-end: 0; width: min(15%, 220px); }
+.landing-hero-cinnamon img {
+  filter: saturate(1.16) contrast(1.12) drop-shadow(0 2px 3px rgb(53 25 10 / .6));
+}
+.landing-hero-corner {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 16%;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+}
+.landing-hero-laptop {
+  bottom: 12%;
+  inset-inline-end: 1%;
+  width: 76%;
+  z-index: 2;
+  filter: drop-shadow(0 1cqw 1cqw #41240e40);
+}
+.landing-hero-phone {
+  bottom: calc(25% + 4px);
+  inset-inline-start: 7%;
+  width: 19%;
+  z-index: 1;
+  filter: drop-shadow(0 .7cqw .8cqw #41240e45);
+}
+@media (min-width: 1024px) {
+  .landing-hero {
+    display: block;
+    min-height: clamp(420px, 46vw, 700px);
+    container-type: inline-size;
+  }
+  .landing-hero-copy {
+    width: 37%;
+    margin-inline-start: 5%;
+    padding: 0;
+    position: relative;
+    min-height: clamp(420px, 46vw, 700px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .landing-hero-title { font-size: clamp(2rem, 3.5cqw, 3.8rem); margin-top: 1.5cqw; }
+  .landing-hero-script { font-size: 1.13em; }
+  .landing-hero-copy::before { inset: -8% -8%; }
+  .landing-hero-description { margin: 1.4cqw auto 0; font-size: clamp(1rem, 1.35cqw, 1.35rem); }
+  .landing-hero-actions { justify-content: center; margin-top: 2cqw; }
+  .landing-hero-scene {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: 0;
+    width: min(64%, calc(clamp(420px, 46vw, 700px) * 1.42));
+    height: 91%;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+  .landing-hero-laptop { bottom: 12%; width: 94%; }
+  .landing-hero-phone { width: 20%; inset-inline-start: 8%; bottom: calc(25% + 2.2cqw); }
+  .landing-hero-podium { width: 100%; }
+  .landing-hero-leaves-desktop {
+    width: 14%;
+  }
+  .landing-hero-corner { width: min(10%, 155px); z-index: 1; }
+  .landing-hero:dir(ltr) .landing-hero-copy { width: 37%; }
+  .landing-hero:dir(ltr) .landing-hero-title { font-size: clamp(2rem, 3cqw, 3.4rem); }
+  .landing-hero:dir(ltr) .landing-hero-script { font-size: 1.07em; }
+  .landing-hero:dir(ltr) .landing-hero-corner { width: min(8%, 120px); }
+}
+
+@media (max-width: 1023px) {
+  .landing-page .reveal { --landing-reveal-delay: var(--reveal-mobile-delay, 40ms); }
+  html.js .landing-page .reveal[data-revealed="true"]:not([data-reveal-done]) {
+    transition-delay: var(--reveal-mobile-delay, 40ms);
+  }
+  html.js .reveal[data-revealed="true"]:not([data-reveal-done]) {
+    transition-delay: var(--reveal-mobile-delay, 40ms);
+  }
+  .landing-hero-laptop { width: 84%; }
+  .landing-hero-phone { width: 19%; inset-inline-start: calc(7% + 19px); bottom: calc(25% + 6px); }
+  .landing-hero-splash { width: min(18%, 100px); }
+  .landing-hero-cinnamon { width: min(22%, 125px); }
+}
+@media (min-width: 2200px) {
+  .landing-hero-copy {
+    width: 814px;
+    margin-inline-start: calc((100% - 2200px) / 2 + 110px);
+  }
+  .landing-hero:dir(ltr) .landing-hero-copy { width: 814px; }
+  .landing-hero-scene {
+    inset-inline-end: calc((100% - 2200px) / 2);
+  }
+}
+html.lang-switching:has(.auth-layout) body { opacity: 0; }
