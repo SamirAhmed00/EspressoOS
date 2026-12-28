@@ -63,7 +63,8 @@ export function I18nProvider({ initialLang, children }: { initialLang: Lang; chi
       document.cookie = `${LANG_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
     };
     // Capture the landing page before and after its direction and images change.
-    if ((window.location.pathname === "/" || document.querySelector(".auth-layout")) && document.startViewTransition) {
+    const animatedPage = window.location.pathname === "/" || !!document.querySelector(".auth-layout");
+    if (animatedPage && document.startViewTransition) {
       languageTransition.current?.skipTransition();
       switchTimers.current.forEach((id) => window.clearTimeout(id));
       const root = document.documentElement;
@@ -83,13 +84,22 @@ export function I18nProvider({ initialLang, children }: { initialLang: Lang; chi
       });
       return;
     }
-    // Soft blur out, swap copy/direction at the midpoint, then settle back in (see styles.css).
+    if (animatedPage) {
+      switchTimers.current.forEach((id) => window.clearTimeout(id));
+      document.documentElement.classList.add("lang-switching");
+      switchTimers.current = [
+        window.setTimeout(apply, 240),
+        window.setTimeout(() => document.documentElement.classList.remove("lang-switching"), 300),
+      ];
+      return;
+    }
+    // Dashboard layouts should switch direction immediately without blurring the entire page.
     switchTimers.current.forEach((id) => window.clearTimeout(id));
-    document.documentElement.classList.add("lang-switching");
-    switchTimers.current = [
-      window.setTimeout(apply, 240),
-      window.setTimeout(() => document.documentElement.classList.remove("lang-switching"), 300),
-    ];
+    const root = document.documentElement;
+    root.classList.remove("lang-switching");
+    flushSync(apply);
+    root.lang = l;
+    root.dir = l === "ar" ? "rtl" : "ltr";
   }, []);
 
   useLayoutEffect(() => {
@@ -102,6 +112,25 @@ export function I18nProvider({ initialLang, children }: { initialLang: Lang; chi
     const locale = lang === "ar" ? "ar-EG-u-nu-latn" : "en-EG";
     const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
     const nf2 = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const numbers = new Map<number, Intl.NumberFormat>([[0, nf]]);
+    const dates = new Map<string, Intl.DateTimeFormat>();
+    const numberFormat = (digits: number) => {
+      let formatter = numbers.get(digits);
+      if (!formatter) {
+        formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: digits });
+        numbers.set(digits, formatter);
+      }
+      return formatter;
+    };
+    const dateFormat = (key: string, options: Intl.DateTimeFormatOptions) => {
+      let formatter = dates.get(key);
+      if (!formatter) {
+        formatter = new Intl.DateTimeFormat(locale, options);
+        dates.set(key, formatter);
+      }
+      return formatter;
+    };
+    const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
     const toDate = (d: string | number | Date) => (d instanceof Date ? d : new Date(d));
     return {
       lang,
@@ -114,21 +143,19 @@ export function I18nProvider({ initialLang, children }: { initialLang: Lang; chi
         const s = (opts?.decimals ? nf2 : nf).format(Math.round(n * 100) / 100);
         return lang === "ar" ? `${s} ج.م` : `EGP ${s}`;
       },
-      num: (n, max = 0) =>
-        new Intl.NumberFormat(locale, { maximumFractionDigits: max }).format(n),
-      pct: (n) => `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n)}%`,
+      num: (n, max = 0) => numberFormat(max).format(n),
+      pct: (n) => `${numberFormat(1).format(n)}%`,
       date: (d, style = "medium") =>
-        new Intl.DateTimeFormat(locale, {
+        dateFormat(`date-${style}`, {
           dateStyle: style === "long" ? "long" : style === "short" ? "short" : "medium",
         }).format(toDate(d)),
-      time: (d) => new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(toDate(d)),
+      time: (d) => dateFormat("time", { hour: "numeric", minute: "2-digit" }).format(toDate(d)),
       dateTime: (d) =>
-        new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(toDate(d)),
-      dayMonth: (d) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }).format(toDate(d)),
-      hourLabel: (h) => new Intl.DateTimeFormat(locale, { hour: "numeric" }).format(new Date(2026, 0, 1, h)),
+        dateFormat("dateTime", { dateStyle: "medium", timeStyle: "short" }).format(toDate(d)),
+      dayMonth: (d) => dateFormat("dayMonth", { day: "numeric", month: "short" }).format(toDate(d)),
+      hourLabel: (h) => dateFormat("hour", { hour: "numeric" }).format(new Date(2026, 0, 1, h)),
       relative: (d) => {
         const diff = (toDate(d).getTime() - Date.now()) / 1000;
-        const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
         const abs = Math.abs(diff);
         if (abs < 60) return rtf.format(Math.round(diff), "second");
         if (abs < 3600) return rtf.format(Math.round(diff / 60), "minute");

@@ -554,7 +554,9 @@ function RefundDialog({ item, onClose }: { item: RefundItem | null; onClose: () 
                   <ul className="space-y-1 text-muted-foreground">
                     {d.attachments.map((a) => (
                       <li key={a.id} className="flex items-center gap-2 text-xs">
-                        <span className="num" dir="ltr">{a.contentType} · {Math.round(n(a.sizeBytes) / 1024)} KB · {dateTime(a.createdAt)}</span>
+                        <span className="num">
+                          <span dir="ltr">{a.contentType} · {Math.round(n(a.sizeBytes) / 1024)} KB</span> · {dateTime(a.createdAt)}
+                        </span>
                         <button type="button" className="font-semibold text-secondary hover:underline" onClick={async () => {
                           try {
                             const blob = await tapiBlob(`/refund-requests/${d.id}/attachments/${a.id}`);

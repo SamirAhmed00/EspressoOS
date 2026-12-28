@@ -153,8 +153,8 @@ function StaffPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-bold">{s.fullName}</p>
-                      <p className="truncate text-xs text-muted-foreground" dir="ltr">
-                        {s.email}
+                      <p className="truncate text-start text-xs text-muted-foreground">
+                        <span dir="ltr">{s.email}</span>
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         <Badge variant="outline">{s.branchName}</Badge>

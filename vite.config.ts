@@ -5,12 +5,12 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     tsconfigPaths(),
     tailwindcss(),
     tanstackStart({ server: { entry: "server" } }),
-    nitro(),
+    ...(command === "build" ? [nitro()] : []),
     react(),
   ],
   resolve: { dedupe: ["react", "react-dom", "@tanstack/react-router", "@tanstack/react-query"] },
@@ -20,4 +20,4 @@ export default defineConfig({
       "^/t/[^/]+/api": { target: "https://cafehub-backend.runasp.net", changeOrigin: true, secure: false },
     },
   },
-});
+}));

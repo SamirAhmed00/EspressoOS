@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery, useQueries } from "@tanstack/react-query";
-import { BellRing, ClipboardList, Copy, Minus, Plus, Receipt, Search, ShoppingBag, Sparkles, Trash2, Wifi, X } from "lucide-react";
+import { BellRing, ChevronLeft, ChevronRight, ClipboardList, Copy, Minus, Plus, Receipt, Search, ShoppingBag, Sparkles, Trash2, Wifi, X } from "lucide-react";
 import { toast } from "sonner";
 import { GuestFrame } from "@/components/guest/GuestFrame";
 import { CustomizerBody, lineUnitPrice, productPrice, type BasketLine, type MenuProduct } from "@/components/menu/Customizer";
@@ -40,6 +40,9 @@ function GuestMenu() {
   const [q, setQ] = useState("");
   const [intent, setIntent] = useState<string | null>(null);
   const [activeCat, setActiveCat] = useState("");
+  const [menuPage, setMenuPage] = useState(1);
+  const menuTopRef = useRef<HTMLDivElement>(null);
+  const PAGE_SIZE = 12;
   const [pick, setPick] = useState<MenuProduct | null>(null);
   const [basketOpen, setBasketOpen] = useState(false);
   const [wifiOpen, setWifiOpen] = useState(false);
@@ -80,17 +83,28 @@ function GuestMenu() {
   const filtered = intent
     ? (discoveryQ.data?.items ?? []).map((d) => all.find((p) => p.id === d.id)).filter((p): p is MenuProduct => !!p)
     : all.filter((p) => !q || `${p.name} ${p.description ?? ""}`.toLowerCase().includes(q.toLowerCase()));
+  const browsingList = useMemo(
+    () => (activeCat ? all.filter((p) => topCat(p) === activeCat) : all),
+    [all, activeCat],
+  );
+  const displayList = q || intent ? filtered : browsingList;
+  const totalPages = Math.max(1, Math.ceil(displayList.length / PAGE_SIZE));
+  const currentPage = Math.min(menuPage, totalPages);
+  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = displayList.slice(pageStart, pageStart + PAGE_SIZE);
+  const goToPage = (next: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, next));
+    setMenuPage(clamped);
+    menuTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const lines = basket.lines.map((l) => ({ l, p: all.find((x) => x.id === l.productId) })).filter((x): x is { l: BasketLine; p: MenuProduct } => !!x.p);
   const wifiPkg = pkgs.find((p) => p.name === basket.wifiName);
   const count = lines.reduce((s, x) => s + x.l.qty, 0) + (wifiPkg ? 1 : 0);
   const total = lines.reduce((s, x) => s + lineUnitPrice(x.p, x.l.sizeId, x.l.addOnIds) * x.l.qty, 0) + num(wifiPkg?.price);
 
   useEffect(() => {
-    if (q || intent) return;
-    const obs = new IntersectionObserver((es) => { const e = es.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (e) setActiveCat(e.target.id.replace("cat-", "")); }, { rootMargin: "-120px 0px -60% 0px" });
-    cats.forEach((c) => { const el = document.getElementById(`cat-${c.id}`); if (el) obs.observe(el); });
-    return () => obs.disconnect();
-  }, [cats, q, intent]);
+    setMenuPage(1);
+  }, [q, intent, activeCat]);
 
   const add = (l: Omit<BasketLine, "key">) => {
     setBasket((b) => ({ ...b, lines: [...b.lines, { ...l, key: idem() }] }));
@@ -180,7 +194,23 @@ function GuestMenu() {
           <div className="relative"><Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search the menu", "ابحث في القائمة")} className="h-11 rounded-full ps-9" aria-label={t("Search the menu", "ابحث في القائمة")} />{q && <button onClick={() => setQ("")} className="absolute end-3 top-1/2 -translate-y-1/2" aria-label={t("Clear", "مسح")}><X className="size-4" /></button>}</div>
           {!q && !intent && (
             <nav className="-mx-4 flex gap-2 overflow-x-auto px-4" aria-label={t("Categories", "التصنيفات")}>
-              {cats.map((c) => <a key={c.id} href={`#cat-${c.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`cat-${c.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); setActiveCat(c.id); }} className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors", activeCat === c.id ? "bg-primary text-primary-foreground" : "bg-muted")}>{c.name}</a>)}
+              <button
+                type="button"
+                onClick={() => { setActiveCat(""); menuTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors", activeCat === "" ? "bg-primary text-primary-foreground" : "bg-muted")}
+              >
+                {t("All", "الكل")}
+              </button>
+              {cats.map((c) => (
+                <button
+                  type="button"
+                  key={c.id}
+                  onClick={() => { setActiveCat(c.id); menuTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors", activeCat === c.id ? "bg-primary text-primary-foreground" : "bg-muted")}
+                >
+                  {c.name}
+                </button>
+              ))}
             </nav>
           )}
         </div>
@@ -192,26 +222,86 @@ function GuestMenu() {
           </div>
         </section>
 
-        <div className="px-3 pt-4">
+        <div ref={menuTopRef} className="scroll-mt-44 px-3 pt-4">
           {menuQ.isLoading ? <p className="px-2 py-10 text-center text-sm text-muted-foreground">{t("Loading menu…", "جارٍ تحميل القائمة…")}</p>
           : menuQ.isError ? <p role="alert" className="mx-2 rounded-2xl bg-danger-soft p-4 text-sm text-destructive">{(menuQ.error as Error).message}</p>
-          : q || intent ? (
+          : (
             <>
-              <p className="px-2 pb-2 text-sm text-muted-foreground">{prompt ? t(`Suggestions for "${prompt.en}" based on this menu`, `اقتراحات "${prompt.ar}" من هذه القائمة`) : t(`${filtered.length} results`, `${filtered.length} نتيجة`)}</p>
+              {(q || intent) && (
+                <p className="px-2 pb-2 text-sm text-muted-foreground">
+                  {prompt ? t(`Suggestions for "${prompt.en}" based on this menu`, `اقتراحات "${prompt.ar}" من هذه القائمة`) : t(`${displayList.length} results`, `${displayList.length} نتيجة`)}
+                </p>
+              )}
               {intent && discoveryQ.isLoading ? <p className="px-2 py-10 text-center text-sm text-muted-foreground">{t("Thinking…", "جارٍ التفكير…")}</p>
-              : filtered.length ? <ul className="space-y-1">{filtered.map((p) => <ProductRow key={p.id} p={p} />)}</ul>
-              : <p className="px-2 py-10 text-center text-sm text-muted-foreground">{t("Nothing matches — try another word.", "لا توجد نتائج — جرب كلمة أخرى.")}</p>}
+              : pageItems.length ? (
+                <>
+                  {!q && !intent && activeCat && (
+                    <h2 className="px-2 pb-2 text-lg font-bold">{cats.find((c) => c.id === activeCat)?.name}</h2>
+                  )}
+                  <ul className="space-y-1">{pageItems.map((p) => <ProductRow key={p.id} p={p} />)}</ul>
+                  {totalPages > 1 && (
+                    <nav className="mt-5 flex flex-col items-center gap-2.5 px-2" aria-label={t("Menu pages", "صفحات القائمة")}>
+                      <div className="flex items-center gap-1.5">
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                          className="rounded-full"
+                          disabled={currentPage <= 1}
+                          onClick={() => goToPage(currentPage - 1)}
+                          aria-label={t("Previous page", "الصفحة السابقة")}
+                        >
+                          <ChevronLeft className="flip-rtl" />
+                        </Button>
+                        {Array.from({ length: totalPages }, (_, idx) => idx + 1)
+                          .filter((pg) => pg === 1 || pg === totalPages || Math.abs(pg - currentPage) <= 1)
+                          .reduce<(number | "ellipsis")[]>((acc, pg, idx, arr) => {
+                            if (idx > 0 && pg - arr[idx - 1]! > 1) acc.push("ellipsis");
+                            acc.push(pg);
+                            return acc;
+                          }, [])
+                          .map((item, idx) =>
+                            item === "ellipsis" ? (
+                              <span key={`e-${idx}`} className="px-1 text-xs text-muted-foreground">…</span>
+                            ) : (
+                              <button
+                                key={item}
+                                type="button"
+                                onClick={() => goToPage(item)}
+                                aria-current={item === currentPage ? "page" : undefined}
+                                className={cn(
+                                  "press num grid size-8 place-items-center rounded-full text-xs font-bold transition-colors",
+                                  item === currentPage
+                                    ? "bg-primary text-primary-foreground shadow-card"
+                                    : "bg-muted text-foreground hover:bg-chip",
+                                )}
+                              >
+                                {item}
+                              </button>
+                            ),
+                          )}
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                          className="rounded-full"
+                          disabled={currentPage >= totalPages}
+                          onClick={() => goToPage(currentPage + 1)}
+                          aria-label={t("Next page", "الصفحة التالية")}
+                        >
+                          <ChevronRight className="flip-rtl" />
+                        </Button>
+                      </div>
+                      <p className="num text-xs text-muted-foreground">
+                        {t(
+                          `Showing ${pageStart + 1}–${Math.min(pageStart + PAGE_SIZE, displayList.length)} of ${displayList.length} items`,
+                          `عرض ${pageStart + 1}–${Math.min(pageStart + PAGE_SIZE, displayList.length)} من ${displayList.length} صنف`,
+                        )}
+                      </p>
+                    </nav>
+                  )}
+                </>
+              ) : <p className="px-2 py-10 text-center text-sm text-muted-foreground">{t("Nothing matches — try another word.", "لا توجد نتائج — جرب كلمة أخرى.")}</p>}
             </>
-          ) : cats.map((c) => {
-            const ps = all.filter((p) => topCat(p) === c.id);
-            if (!ps.length) return null;
-            return (
-              <section key={c.id} id={`cat-${c.id}`} className="scroll-mt-40 pb-4">
-                <h2 className="px-2 pb-1 pt-3 text-lg font-bold">{c.name}</h2>
-                <ul className="space-y-1">{ps.map((p) => <ProductRow key={p.id} p={p} />)}</ul>
-              </section>
-            );
-          })}
+          )}
           <p className="px-2 pb-4 pt-6 text-center text-xs text-muted-foreground">{t("Prices in EGP. Ask our staff about allergens.", "الأسعار بالجنيه المصري. اسأل فريقنا عن مسببات الحساسية.")}</p>
         </div>
       </div>

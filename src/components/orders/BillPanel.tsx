@@ -60,16 +60,23 @@ export function BillPanel({
       const branchIds = branchId
         ? [branchId]
         : (await listAll<Branch>("/branches")).map((b) => b.id);
+      const BATCH = 6;
       for (const status of ["Open", "Closed"]) {
         const bills = await listByBranches<BillListItem>("/bills", branchIds, { Status: status });
-        for (const b of bills.slice(0, 60)) {
-          const detail = await tapi<BillDetail>(`/bills/${b.id}`);
-          if (detail.groups.some((g) => g.orders.some((o) => o.id === orderId))) return detail;
+        const candidates = bills.slice(0, 60);
+        for (let i = 0; i < candidates.length; i += BATCH) {
+          const details = await Promise.all(
+            candidates.slice(i, i + BATCH).map((b) => tapi<BillDetail>(`/bills/${b.id}`)),
+          );
+          const match = details.find((detail) =>
+            detail.groups.some((g) => g.orders.some((o) => o.id === orderId)),
+          );
+          if (match) return match;
         }
       }
       return null;
     },
-    { enabled: !!(billId || orderId), refetchInterval: 15_000 },
+    { enabled: !!(billId || orderId), refetchInterval: billId ? 15_000 : false },
   );
 
   const bill = billQ.data ?? undefined;

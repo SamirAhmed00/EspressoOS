@@ -83,7 +83,7 @@ export function AppShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div dir={dir} className="flex min-h-screen bg-background">
       <aside className={cn("sticky top-0 hidden h-screen shrink-0 flex-col bg-sidebar text-sidebar-foreground transition-[width] duration-300 ease-[var(--ease-premium)] lg:flex", collapsed ? "w-[76px]" : "w-64")}>
         {brand(collapsed)}
         {nav(collapsed)}
@@ -104,7 +104,7 @@ export function AppShell({
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-card/90 px-3 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-card px-3 sm:px-6">
           <Button variant="ghost" size="icon" className={cn("lg:hidden", bottomNav && "hidden sm:inline-flex")} onClick={() => setMobileOpen(true)} aria-label={t("Open navigation", "فتح القائمة")}>
             <Menu />
           </Button>
@@ -121,7 +121,7 @@ export function AppShell({
       </div>
 
       {bottomNav && (
-        <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden" aria-label={title}>
+        <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] sm:hidden" aria-label={title}>
           <ul className="grid" style={{ gridTemplateColumns: `repeat(${bottomNav.length}, minmax(0,1fr))` }}>
             {bottomNav.map((it) => {
               const active = isActive(it);

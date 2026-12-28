@@ -51,8 +51,8 @@ export function TrendChart({ data, dataKey, xKey, fmt, height = 260, xFmt, compa
           <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={axisTick} tickFormatter={xFmt} reversed={dir === "rtl"} minTickGap={24} />
           <YAxis tickLine={false} axisLine={false} tick={axisTick} width={44} orientation={dir === "rtl" ? "right" : "left"} tickFormatter={compact} />
           <Tooltip content={<TipBox fmt={fmt} labelFmt={xFmt} names={names} />} cursor={{ stroke: "var(--coffee)", strokeOpacity: 0.3 }} />
-          {compareKey && <Line type="monotone" dataKey={compareKey} stroke="var(--chart-4)" strokeWidth={2} strokeDasharray="5 5" dot={false} animationDuration={900} />}
-          <Area type="monotone" dataKey={dataKey} stroke="var(--espresso)" strokeWidth={2.5} fill={`url(#${id})`} animationDuration={1000} activeDot={{ r: 4, fill: "var(--espresso)" }} />
+          {compareKey && <Line type="monotone" dataKey={compareKey} stroke="var(--chart-4)" strokeWidth={2} strokeDasharray="5 5" dot={false} isAnimationActive={false} />}
+          <Area type="monotone" dataKey={dataKey} stroke="var(--espresso)" strokeWidth={2.5} fill={`url(#${id})`} isAnimationActive={false} activeDot={{ r: 4, fill: "var(--espresso)" }} />
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -72,7 +72,7 @@ export function BarsChart({ data, dataKey, xKey, fmt, height = 240, xFmt, highli
           <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={axisTick} tickFormatter={xFmt} reversed={dir === "rtl"} minTickGap={8} />
           <YAxis tickLine={false} axisLine={false} tick={axisTick} width={36} orientation={dir === "rtl" ? "right" : "left"} tickFormatter={compact} allowDecimals={false} />
           <Tooltip content={<TipBox fmt={fmt} labelFmt={xFmt} names={names} />} cursor={{ fill: "var(--muted)" }} />
-          <Bar dataKey={dataKey} radius={[6, 6, 0, 0]} animationDuration={800} maxBarSize={36}>
+          <Bar dataKey={dataKey} radius={[6, 6, 0, 0]} isAnimationActive={false} maxBarSize={36}>
             {data.map((row, i) => <Cell key={i} fill={highlight ? (highlight(row) ? "var(--espresso)" : "var(--chart-4)") : "var(--coffee)"} />)}
           </Bar>
         </BarChart>
@@ -89,7 +89,7 @@ export function DonutChart({ data, fmt, height = 200, center }: { data: { name: 
         <div style={{ height, width: height }} className="chart-reveal relative shrink-0" dir="ltr">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie data={total ? data : [{ name: "—", value: 1 }]} dataKey="value" nameKey="name" innerRadius="66%" outerRadius="96%" paddingAngle={total ? 2 : 0} stroke="none" animationDuration={900}>
+              <Pie data={total ? data : [{ name: "—", value: 1 }]} dataKey="value" nameKey="name" innerRadius="66%" outerRadius="96%" paddingAngle={total ? 2 : 0} stroke="none" isAnimationActive={false}>
                 {(total ? data : [{ color: "var(--muted)" }]).map((d, i) => <Cell key={i} fill={d.color ?? CHART[i % CHART.length]} />)}
               </Pie>
               {total > 0 && <Tooltip content={<TipBox fmt={fmt} />} />}

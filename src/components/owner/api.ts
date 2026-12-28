@@ -34,7 +34,7 @@ export async function listAll<T>(
   const out: T[] = [];
   for (let page = 1; page <= maxPages; page++) {
     const data = await tapi<Page<T> | T[]>(
-      `${path}${qs({ ...params, Page: page, PageSize: 100, IncludeTotalCount: true })}`,
+      `${path}${qs({ ...params, Page: page, PageSize: 100, IncludeTotalCount: false })}`,
     );
     if (Array.isArray(data)) return data;
     out.push(...(data.items ?? []));
@@ -60,7 +60,15 @@ export async function listByBranches<T extends { branchId?: string }>(
 
 type QOpts<T> = Omit<UseQueryOptions<T, Error>, "queryKey" | "queryFn">;
 export function useTQuery<T>(key: unknown[], fn: () => Promise<T>, opts?: QOpts<T>) {
-  return useQuery<T, Error>({ queryKey: key, queryFn: fn, staleTime: 15_000, retry: 1, ...opts });
+  return useQuery<T, Error>({
+    queryKey: key,
+    queryFn: fn,
+    staleTime: 15_000,
+    retry: 1,
+    refetchOnWindowFocus: false,
+    refetchIntervalInBackground: false,
+    ...opts,
+  });
 }
 export const tget =
   <T>(path: string) =>

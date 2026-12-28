@@ -355,8 +355,11 @@ html.js .reveal[data-revealed="true"]:not([data-reveal-done]) {
 }
 
 /* Language switch: the page softly blurs out, swaps direction/copy, then settles back in. */
-body { transition: opacity 240ms var(--ease-premium), filter 240ms var(--ease-premium); }
-html.lang-switching body { opacity: 0.42; filter: blur(3px); }
+html.lang-switching body {
+  opacity: 0.42;
+  filter: blur(3px);
+  transition: opacity 240ms var(--ease-premium), filter 240ms var(--ease-premium);
+}
 html.lang-switching:has(.landing-hero) body { opacity: 0; }
 
 @keyframes language-old { from { opacity: 1; } to { opacity: 0; } }
@@ -399,6 +402,10 @@ html.js .section-reveal:not([data-seen]) { opacity: 0; transform: translateY(12p
 }
 
 /* Landing hero */
+.landing-hero-stage {
+  padding-block-start: 72px;
+  background: #f9e8ce;
+}
 .landing-intro {
   position: fixed;
   inset: 0;

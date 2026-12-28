@@ -64,8 +64,12 @@ function OwnerLayout() {
     { enabled: scopeBranchIds.length > 0, refetchInterval: 15_000 },
   );
   const alertsQ = useTQuery<AlertItem[]>(
-    ["owner", "inventory-alerts", branchId ?? "all"],
-    () => listAll<AlertItem>("/inventory/alerts", branchId ? { BranchId: branchId } : {}),
+    ["owner", "inventory-alerts", "open", branchId ?? "all"],
+    () =>
+      listAll<AlertItem>("/inventory/alerts", {
+        ...(branchId ? { BranchId: branchId } : {}),
+        State: "Open",
+      }),
     { refetchInterval: 60_000 },
   );
   const pending = (ordersQ.data ?? []).filter((o) => isPendingOrder(o.status)).length;

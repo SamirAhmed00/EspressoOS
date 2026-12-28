@@ -59,7 +59,6 @@ export function OrderDetailSheet({
   const [rejectOpen, setRejectOpen] = useState(false);
   const [reason, setReason] = useState(REJECTION_REASONS[0]![0]);
   const [other, setOther] = useState("");
-  const { dir: langDir } = useI18n();
   const invalidate = [
     ["owner", "orders"],
     ["owner", "order", orderId],

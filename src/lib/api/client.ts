@@ -48,7 +48,9 @@ function errMessage(body: unknown, status: number): string {
     }
     for (const k of ["detail", "message", "title", "error"]) if (typeof b[k] === "string" && b[k]) return b[k] as string;
   }
-  if (typeof body === "string" && body) return body;
+  // An HTML error page can be returned by the dev server or an upstream host.
+  // Keep document markup out of form alerts and other text-only UI.
+  if (typeof body === "string" && body && !/<(?:!doctype|html|head|body|script|div)\b/i.test(body)) return body;
   return `Request failed (${status})`;
 }
 let refreshing: Promise<boolean> | null = null;

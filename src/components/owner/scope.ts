@@ -74,8 +74,12 @@ export function useOwnerBranchFilter(): string {
 /** Owner portal scope: real branches + café profile + header branch filter. */
 export function useOwnerScope() {
   const slug = getSession()?.slug ?? "";
-  const branchesQ = useTQuery<Branch[]>(["owner", "branches"], () => listAll<Branch>("/branches"));
-  const profileQ = useTQuery<CafeProfile>(["owner", "cafe-profile"], tget("/cafe-profile"));
+  const branchesQ = useTQuery<Branch[]>(["owner", "branches"], () => listAll<Branch>("/branches"), {
+    staleTime: 5 * 60_000,
+  });
+  const profileQ = useTQuery<CafeProfile>(["owner", "cafe-profile"], tget("/cafe-profile"), {
+    staleTime: 5 * 60_000,
+  });
   const filter = useOwnerBranchFilter();
   const branches = useMemo(() => branchesQ.data ?? [], [branchesQ.data]);
   const branchId = filter !== "all" && branches.some((b) => b.id === filter) ? filter : undefined;

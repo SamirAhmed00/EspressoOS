@@ -48,7 +48,9 @@ export function OrderFeed({
   initialOpen?: string;
 }) {
   const { t, money, relative } = useI18n();
-  const branchesQ = useTQuery<Branch[]>(["owner", "branches"], () => listAll<Branch>("/branches"));
+  const branchesQ = useTQuery<Branch[]>(["owner", "branches"], () => listAll<Branch>("/branches"), {
+    staleTime: 5 * 60_000,
+  });
   const branchIds = branchId ? [branchId] : (branchesQ.data ?? []).map((b) => b.id);
   const ordersQ = useTQuery<OrderItem[]>(
     ["owner", "orders", branchId ?? "all"],
