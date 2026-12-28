@@ -461,40 +461,29 @@ html.js .landing-hero-stage:not(.is-presented) :is(.hero-seq, .hero-vis) {
 .landing-page [data-motion-offscreen] :is(.float-slow, .float-slower, .float-slow-mirror-rtl, .float-slower-mirror-rtl) {
   animation-play-state: paused;
 }
-.landing-page > main > section:nth-of-type(n + 3) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 700px;
-}
-@media (max-width: 767px) {
-  .landing-page > main > section:nth-of-type(n + 3) {
-    contain-intrinsic-size: auto 950px;
-  }
-}
 html.js .landing-page .reveal:not([data-reveal-done]) {
   filter: none;
   will-change: auto;
 }
 html.js .landing-page .reveal[data-revealed="true"]:not([data-reveal-done]) {
   filter: none;
-  transition: opacity 750ms var(--ease-premium) var(--reveal-delay, 0ms),
-    transform 750ms var(--ease-premium) var(--reveal-delay, 0ms);
+  transition: opacity 520ms var(--ease-premium) var(--reveal-delay, 0ms),
+    transform 520ms var(--ease-premium) var(--reveal-delay, 0ms);
 }
-.landing-page .reveal[data-revealed="true"]:not([data-reveal-done]) :is(h2, h3, p) {
-  animation: landing-text-reveal 750ms var(--ease-premium) calc(var(--landing-reveal-delay, var(--reveal-delay, 40ms)) + var(--text-step, 0ms)) both;
+.landing-page .reveal[data-revealed="true"]:not([data-reveal-done]) > :is(h2, h3, p) {
+  animation: landing-text-reveal 520ms var(--ease-premium) calc(var(--landing-reveal-delay, var(--reveal-delay, 40ms)) + var(--text-step, 0ms)) both;
 }
-.landing-page .reveal h2 + p,
-.landing-page .reveal h3 + p { --text-step: 160ms; }
-.landing-page .reveal > p:first-child + h2 { --text-step: 120ms; }
-.landing-page .reveal > p:first-child + h2 + p { --text-step: 280ms; }
+.landing-page .reveal > h2 + p,
+.landing-page .reveal > h3 + p { --text-step: 90ms; }
+.landing-page .reveal > p:first-child + h2 { --text-step: 60ms; }
+.landing-page .reveal > p:first-child + h2 + p { --text-step: 140ms; }
 @keyframes landing-text-reveal {
   from {
-    filter: blur(2px);
-    clip-path: inset(0 0 75% 0);
-    opacity: .8;
+    transform: translateY(10px);
+    opacity: .15;
   }
   to {
-    filter: blur(0);
-    clip-path: inset(-.15em -.15em);
+    transform: none;
     opacity: 1;
   }
 }
@@ -527,8 +516,7 @@ html.js .landing-page .reveal[data-revealed="true"]:not([data-reveal-done]) {
   inset: -1.5rem -1rem;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse, #fff5e5 0%, #ffedd6 43%, #fbe7ca 62%, transparent 80%);
-  filter: blur(12px);
+  background: radial-gradient(ellipse, #fff5e5 0%, #ffedd6 40%, #fbe7ca 58%, transparent 78%);
 }
 .landing-trust-bar {
   background: linear-gradient(to bottom, #f3d9b7 0%, #f5dfc3 22px, var(--color-tint) 72px);

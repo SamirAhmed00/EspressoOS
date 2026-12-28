@@ -61,7 +61,7 @@ function OwnerLayout() {
   const ordersQ = useTQuery<OrderItem[]>(
     ["owner", "orders", branchId ?? "all"],
     () => listByBranches<OrderItem>("/orders", scopeBranchIds),
-    { enabled: scopeBranchIds.length > 0, refetchInterval: 15_000 },
+    { enabled: scopeBranchIds.length > 0, refetchInterval: 30_000 },
   );
   const alertsQ = useTQuery<AlertItem[]>(
     ["owner", "inventory-alerts", "open", branchId ?? "all"],

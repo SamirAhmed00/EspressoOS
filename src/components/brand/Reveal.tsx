@@ -22,7 +22,7 @@ function observeReveal(
     const callbacks = new Map<Element, (entry: IntersectionObserverEntry) => void>();
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) callbacks.get(entry.target)?.(entry);
-    }, { rootMargin, threshold: 0.02 });
+    }, { rootMargin, threshold: 0.12 });
     pool = { observer, callbacks };
     observerPools.set(rootMargin, pool);
   }
@@ -41,9 +41,9 @@ function observeReveal(
 
 /** Scroll-triggered entrance. Hidden only when JS is available. */
 export function Reveal({
-  as: Tag = "div", children, className, delay = 0, variant = "up", style, rootMargin = "0px 0px -10% 0px", ...rest
+  as: Tag = "div", children, className, delay = 0, variant = "up", style, rootMargin = "0px 0px -12% 0px", ...rest
 }: { as?: ElementType; children?: ReactNode; className?: string; delay?: number; variant?: Variant; style?: CSSProperties } & Record<string, unknown>) {
-  const margin = typeof rootMargin === "string" ? rootMargin : "0px 0px -10% 0px";
+  const margin = typeof rootMargin === "string" ? rootMargin : "0px 0px -12% 0px";
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -63,7 +63,7 @@ export function Reveal({
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => el.setAttribute("data-revealed", "true"));
             window.clearTimeout(timer);
-            timer = window.setTimeout(() => el.setAttribute("data-reveal-done", "true"), 1500 + BASE_DELAY + delay);
+            timer = window.setTimeout(() => el.setAttribute("data-reveal-done", "true"), 850 + BASE_DELAY + delay);
           } else {
             // Reset once fully out of view so the entrance replays on the way back.
             window.clearTimeout(timer);

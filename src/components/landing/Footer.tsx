@@ -4,7 +4,7 @@ import { Mail, MessageCircle, Instagram, Facebook } from "lucide-react";
 import { toast } from "sonner";
 import { Reveal } from "@/components/brand/Reveal";
 import { useI18n } from "@/lib/i18n";
-import assetFooterFooterBg from "@/assets/lp/footer-footer-bg.png";
+import assetFooterFooterBg from "@/assets/lp/footer-footer-bg.webp";
 
 export function Footer() {
   const { t } = useI18n();
@@ -19,7 +19,7 @@ export function Footer() {
       <img src={assetFooterFooterBg} alt="" className="decor-mirror-rtl absolute inset-0 z-0 h-full w-full object-cover" loading="lazy" />
       <Reveal variant="soft" className="container-page relative z-10 grid gap-10 py-14 lg:grid-cols-[1.2fr_2fr_1.3fr] lg:gap-0">
         <div className="lg:pe-8">
-          <Link to="/" aria-label="EspressoOS" className="inline-flex items-center"><img src="/logo-lockup-light.webp" alt="EspressoOS" className="h-11 w-auto object-contain" /></Link>
+          <Link to="/" aria-label="EspressoOS" className="inline-flex items-center"><img src="/logo-lockup-light.webp" alt="EspressoOS" loading="lazy" className="h-11 w-auto object-contain" /></Link>
           <p className="mt-5 max-w-xs text-sm leading-7 text-on-dark/85">{t("A smarter way to run your café. Orders, bills, WiFi, stock and insight — all in one place.", "طريقة أسهل تدير بيها كافيهك. الطلبات والفواتير والواي فاي والمخزن والتقارير — كله في مكان واحد.")}</p>
           <ul className="mt-5 flex gap-3">
             {[Facebook, MessageCircle, Instagram].map((Icon, i) => (

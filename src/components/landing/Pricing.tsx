@@ -6,21 +6,21 @@ import { DemoTag } from "@/components/brand/DemoTag";
 import { useI18n } from "@/lib/i18n";
 import { PUBLIC_PLANS, YEARLY_DISCOUNT, planPrice } from "@/components/onboarding/shared";
 import { cn } from "@/lib/utils";
-import assetPricingCoffeeBag from "@/assets/lp/pricing-coffee-bag.png";
-import assetPricingIcedCoffee from "@/assets/lp/pricing-iced-coffee.png";
-import assetPricingLeaves from "@/assets/lp/pricing-leaves.png";
+import assetPricingCoffeeBag from "@/assets/lp/pricing-coffee-bag.webp";
+import assetPricingIcedCoffee from "@/assets/lp/pricing-iced-coffee.webp";
+import assetPricingLeaves from "@/assets/lp/pricing-leaves.webp";
 import { SectionHeading } from "./SectionHeading";
-import bagRtl from "@/assets/lp/pricing-coffee-bag-rtl.png";
-import icedRtl from "@/assets/lp/pricing-iced-coffee-rtl.png";
+import bagRtl from "@/assets/lp/pricing-coffee-bag-rtl.webp";
+import icedRtl from "@/assets/lp/pricing-iced-coffee-rtl.webp";
 
 export function Pricing() {
   const { t, L, money, dir } = useI18n();
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   return (
     <section id="pricing" className="relative overflow-hidden py-16 lg:py-24">
-      <img src={dir === "rtl" ? bagRtl : assetPricingCoffeeBag} alt="" className="scroll-drift pointer-events-none absolute start-0 top-[8%] z-0 hidden w-[16%] lg:block" />
-      <img src={dir === "rtl" ? icedRtl : assetPricingIcedCoffee} alt="" className="float-slower pointer-events-none absolute end-0 top-[4%] z-0 hidden w-[13%] lg:block" />
-      <img src={assetPricingLeaves} alt="" className="scroll-drift pointer-events-none decor-mirror-rtl absolute -bottom-4 end-0 z-0 hidden w-[8%] lg:block" />
+      <img src={dir === "rtl" ? bagRtl : assetPricingCoffeeBag} alt="" loading="lazy" className="scroll-drift pointer-events-none absolute start-0 top-[8%] z-0 hidden w-[16%] lg:block" />
+      <img src={dir === "rtl" ? icedRtl : assetPricingIcedCoffee} alt="" loading="lazy" className="float-slower pointer-events-none absolute end-0 top-[4%] z-0 hidden w-[13%] lg:block" />
+      <img src={assetPricingLeaves} alt="" loading="lazy" className="scroll-drift pointer-events-none decor-mirror-rtl absolute -bottom-4 end-0 z-0 hidden w-[8%] lg:block" />
       <div className="container-page relative z-10">
         <SectionHeading title={t("Simple Transparent Pricing", "أسعار واضحة ومن غير لف ودوران")} sub={t("Choose the plan your café needs.", "اختار الباقة اللي تناسب كافيهك.")} />
         <Reveal className="mt-8 flex flex-col items-center gap-3">
@@ -40,7 +40,7 @@ export function Pricing() {
             const price = planPrice(plan.id, billing);
             const monthlyEq = billing === "yearly" ? price / 12 : price;
             return (
-              <Reveal as="li" key={plan.id} delay={i * 110} className={cn("relative flex flex-col rounded-2xl bg-tint/95 p-6 ring-1 ring-border transition-shadow duration-500", popular && "z-10 bg-card ring-2 ring-secondary shadow-glow md:-my-2 md:py-8")}>
+              <Reveal as="li" key={plan.id} delay={i * 60} className={cn("relative flex flex-col rounded-2xl bg-tint/95 p-6 ring-1 ring-border transition-shadow duration-500", popular && "z-10 bg-card ring-2 ring-secondary shadow-glow md:-my-2 md:py-8")}>
                 {popular && <span className="absolute -top-3 start-1/2 -translate-x-1/2 rounded-full bg-secondary px-4 py-1 text-[11px] font-bold uppercase tracking-wide text-secondary-foreground rtl:translate-x-1/2">{t("Most popular", "الأكتر طلبًا")}</span>}
                 <h3 className={cn("text-2xl font-bold", popular ? "text-secondary" : "text-ink")}>{L(plan.name)}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{L(plan.tagline)}</p>

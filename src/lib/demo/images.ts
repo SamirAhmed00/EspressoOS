@@ -1,15 +1,15 @@
-import cappuccino from "@/assets/menu/cappuccino.jpg";
-import icedLatte from "@/assets/menu/iced-latte.jpg";
-import croissant from "@/assets/menu/croissant.jpg";
-import cheesecake from "@/assets/menu/cheesecake.jpg";
-import turkish from "@/assets/menu/turkish-coffee.jpg";
-import club from "@/assets/menu/club-sandwich.jpg";
-import lemonade from "@/assets/menu/mint-lemonade.jpg";
-import molten from "@/assets/menu/molten-cake.jpg";
-import espresso from "@/assets/menu/espresso.jpg";
-import v60 from "@/assets/menu/v60.jpg";
-import hibiscus from "@/assets/menu/hibiscus.jpg";
-import matcha from "@/assets/menu/matcha.jpg";
+import cappuccino from "@/assets/menu/cappuccino.webp";
+import icedLatte from "@/assets/menu/iced-latte.webp";
+import croissant from "@/assets/menu/croissant.webp";
+import cheesecake from "@/assets/menu/cheesecake.webp";
+import turkish from "@/assets/menu/turkish-coffee.webp";
+import club from "@/assets/menu/club-sandwich.webp";
+import lemonade from "@/assets/menu/mint-lemonade.webp";
+import molten from "@/assets/menu/molten-cake.webp";
+import espresso from "@/assets/menu/espresso.webp";
+import v60 from "@/assets/menu/v60.webp";
+import hibiscus from "@/assets/menu/hibiscus.webp";
+import matcha from "@/assets/menu/matcha.webp";
 
 export const PRODUCT_IMAGES: Record<string, string> = {
   cappuccino,

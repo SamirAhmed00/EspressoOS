@@ -2,7 +2,7 @@ import { Plus } from "lucide-react";
 import * as Accordion from "@radix-ui/react-accordion";
 import { Reveal } from "@/components/brand/Reveal";
 import { useI18n } from "@/lib/i18n";
-import assetFaqFaq from "@/assets/lp/faq-faq.png";
+import assetFaqFaq from "@/assets/lp/faq-faq.webp";
 import { SectionHeading } from "./SectionHeading";
 
 export function Faq() {
@@ -17,12 +17,12 @@ export function Faq() {
   ];
   return (
     <section id="faq" className="relative overflow-hidden py-16 lg:py-24">
-      <img src={assetFaqFaq} alt="" className="scroll-drift pointer-events-none absolute -start-4 top-6 hidden w-[12%] lg:block" />
+      <img src={assetFaqFaq} alt="" loading="lazy" className="scroll-drift pointer-events-none absolute -start-4 top-6 hidden w-[12%] lg:block" />
       <div className="container-page relative z-10">
         <SectionHeading title={t("Frequently Asked Questions", "أسئلة بتتكرر")} />
         <Accordion.Root type="multiple" className="mx-auto mt-12 grid max-w-6xl items-start gap-5 md:grid-cols-2 md:gap-x-8">
           {faqs.map(({ q, a }, i) => (
-            <Reveal key={i} variant="soft" delay={100 + i * 65}>
+            <Reveal key={i} variant="soft" delay={Math.min(i * 40, 160)}>
               <Accordion.Item value={`q${i}`} className="group rounded-2xl border border-sand/70 bg-card shadow-soft transition-shadow data-[state=open]:shadow-pop">
                 <Accordion.Header>
                   <Accordion.Trigger className="flex w-full cursor-pointer items-center justify-between gap-5 px-6 py-5 text-start text-base font-semibold text-ink">

@@ -1,7 +1,7 @@
 import { BarChart3, BookOpen, Boxes, QrCode, ReceiptText, ShoppingBag, UserRound, Wifi } from "lucide-react";
 import { Reveal } from "@/components/brand/Reveal";
 import { useI18n } from "@/lib/i18n";
-import assetFeaturesFeaturesmuffin from "@/assets/lp/features-featuresmuffin.png";
+import assetFeaturesFeaturesmuffin from "@/assets/lp/features-featuresmuffin.webp";
 import { SectionHeading } from "./SectionHeading";
 
 export function Features() {
@@ -18,7 +18,7 @@ export function Features() {
   ];
   return (
     <section id="features" className="relative py-20 lg:py-28">
-      <img src={assetFeaturesFeaturesmuffin} alt="" className="float-slower pointer-events-none absolute end-[1%] top-[2%] z-0 hidden w-[13%] lg:block" />
+      <img src={assetFeaturesFeaturesmuffin} alt="" loading="lazy" className="float-slower pointer-events-none absolute end-[1%] top-[2%] z-0 hidden w-[13%] lg:block" />
       <div className="container-page relative z-10">
         <SectionHeading
           title={t("Everything You Need to Run Your Cafe in One Place", "كل اللي محتاجه لكافيهك في مكان واحد")}
@@ -26,7 +26,7 @@ export function Features() {
         />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
           {features.map(({ icon: Icon, title, text }, i) => (
-            <Reveal as="li" key={i} delay={100 + i * 65} className="hover-lift flex items-start gap-4 rounded-2xl border border-sand/70 bg-card p-5 shadow-soft xl:p-6">
+            <Reveal as="li" key={i} delay={Math.min(i * 40, 160)} className="hover-lift flex items-start gap-4 rounded-2xl border border-sand/70 bg-card p-5 shadow-soft xl:p-6">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-chip text-secondary">
                 <Icon className="size-6" aria-hidden />
               </span>

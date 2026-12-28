@@ -14,7 +14,7 @@ export function TrustBar() {
     <section aria-label={t("Highlights", "أهم المميزات")} className="landing-trust-bar bg-tint">
       <ul className="container-page grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:py-9">
         {items.map(({ icon: Icon, title, text }, i) => (
-          <Reveal as="li" key={i} variant="soft" delay={i * 90} rootMargin="0px" className="flex items-center gap-4">
+          <Reveal as="li" key={i} variant="soft" delay={i * 45} rootMargin="0px" className="flex items-center gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-card text-primary shadow-card">
               <Icon className="size-6" aria-hidden />
             </span>

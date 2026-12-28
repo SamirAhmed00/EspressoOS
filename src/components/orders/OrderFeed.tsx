@@ -55,7 +55,7 @@ export function OrderFeed({
   const ordersQ = useTQuery<OrderItem[]>(
     ["owner", "orders", branchId ?? "all"],
     () => listByBranches<OrderItem>("/orders", branchIds),
-    { enabled: branchIds.length > 0, refetchInterval: 10_000 },
+    { enabled: branchIds.length > 0, refetchInterval: 30_000 },
   );
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");

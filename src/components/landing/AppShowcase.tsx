@@ -3,10 +3,10 @@ import { Bean, Globe, MonitorSmartphone, Smile, ThumbsUp, TrendingUp } from "luc
 import { Reveal } from "@/components/brand/Reveal";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
-import assetAppCup from "@/assets/lp/app-cup.png";
-import assetAppLeave from "@/assets/lp/app-leave.png";
-import assetAppPhones from "@/assets/lp/app-phones.png";
-import assetAppSoda from "@/assets/lp/app-soda.png";
+import assetAppCup from "@/assets/lp/app-cup.webp";
+import assetAppLeave from "@/assets/lp/app-leave.webp";
+import assetAppPhones from "@/assets/lp/app-phones.webp";
+import assetAppSoda from "@/assets/lp/app-soda.webp";
 import { SectionHeading } from "./SectionHeading";
 
 export function AppShowcase() {
@@ -19,9 +19,9 @@ export function AppShowcase() {
   ];
   return (
     <section className="relative overflow-hidden py-16 lg:py-24">
-      <img src={assetAppLeave} alt="" className="decor-mirror-rtl scroll-drift pointer-events-none absolute start-0 top-0 z-0 hidden w-[20%] lg:block" />
-      <img src={assetAppSoda} alt="" className="decor-mirror-rtl scroll-drift pointer-events-none absolute start-0 top-[34%] z-0 hidden w-[17%] lg:block" />
-      <img src={assetAppCup} alt="" className="decor-mirror-rtl scroll-drift pointer-events-none absolute bottom-0 end-0 z-0 hidden w-[14%] lg:block" />
+      <img src={assetAppLeave} alt="" loading="lazy" className="decor-mirror-rtl scroll-drift pointer-events-none absolute start-0 top-0 z-0 hidden w-[20%] lg:block" />
+      <img src={assetAppSoda} alt="" loading="lazy" className="decor-mirror-rtl scroll-drift pointer-events-none absolute start-0 top-[34%] z-0 hidden w-[17%] lg:block" />
+      <img src={assetAppCup} alt="" loading="lazy" className="decor-mirror-rtl scroll-drift pointer-events-none absolute bottom-0 end-0 z-0 hidden w-[14%] lg:block" />
       <div className="container-page relative z-10">
         <SectionHeading
           title={t("A Better Way to Run Your Café", "إدارة كافيهك بقت أسهل")}
@@ -29,7 +29,7 @@ export function AppShowcase() {
         />
         <ul className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map(({ icon: Icon, value, label }, i) => (
-            <Reveal as="li" key={value} delay={i * 90} className="hover-lift flex items-center gap-4 rounded-2xl border border-sand/70 bg-card px-5 py-5 shadow-soft">
+            <Reveal as="li" key={value} delay={i * 45} className="hover-lift flex items-center gap-4 rounded-2xl border border-sand/70 bg-card px-5 py-5 shadow-soft">
               <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-chip text-secondary">
                 <Icon className="size-7" aria-hidden />
               </span>
@@ -46,7 +46,7 @@ export function AppShowcase() {
           <Reveal variant="scale" className="relative mx-auto aspect-[1/0.95] w-full max-w-[560px]">
             <img src={assetAppPhones} alt={t("EspressoOS guest menu and order status screens", "شاشة المنيو وحالة الطلب عند الزبون في EspressoOS")} className="h-full w-full object-contain" loading="lazy" />
           </Reveal>
-          <Reveal delay={120}>
+          <Reveal delay={60}>
             <h3 className="text-balance text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-[2.6rem]">
               {t("A Better Café Experience Starts Here", "قعدة أحلى في الكافيه بتبدأ من هنا")}
             </h3>

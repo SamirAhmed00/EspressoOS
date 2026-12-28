@@ -16,7 +16,7 @@ export function Testimonials() {
         <SectionHeading title={t("What Café Owners Say", "أصحاب الكافيهات بيقولوا إيه")} sub={t("Early partners share how EspressoOS changed their daily routine.", "أول ناس اشتغلوا معانا بيحكوا EspressoOS غيّر يومهم إزاي.")} />
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {items.map(({ name, role, quote }, i) => (
-            <Reveal as="li" key={i} delay={i * 110} className="hover-lift flex flex-col rounded-2xl border border-sand/60 bg-card p-6 shadow-soft lg:p-7">
+            <Reveal as="li" key={i} delay={i * 55} className="hover-lift flex flex-col rounded-2xl border border-sand/60 bg-card p-6 shadow-soft lg:p-7">
               <div className="flex gap-1 text-secondary" aria-label="5/5">
                 {Array.from({ length: 5 }).map((_, k) => <Star key={k} className="size-4 fill-current" aria-hidden />)}
               </div>
