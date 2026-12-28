@@ -33,6 +33,7 @@ dist-ssr
 
 # Local tooling and generated reports
 .lovable/
+.vercel/
 reports/
 screenshots/
 *.tsbuildinfo
