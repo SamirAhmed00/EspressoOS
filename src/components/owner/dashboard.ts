@@ -12,6 +12,7 @@ export function useDashboard(range: Range, branchId?: string) {
   return useTQuery<DashboardResponse>(
     ["owner", "dashboard", ymd(range.from), ymd(range.to), branchId ?? "all"],
     () => fetchDashboard(range, branchId),
+    { staleTime: 60_000 },
   );
 }
 export function usePreviousDashboard(range: Range, branchId?: string) {
@@ -19,6 +20,7 @@ export function usePreviousDashboard(range: Range, branchId?: string) {
   return useTQuery<DashboardResponse>(
     ["owner", "dashboard", ymd(prev.from), ymd(prev.to), branchId ?? "all"],
     () => fetchDashboard(prev, branchId),
+    { staleTime: 60_000 },
   );
 }
 
@@ -37,6 +39,7 @@ export interface TrendPoint {
 export function useDashboardTrend(
   range: Range,
   branchId?: string,
+  enabled = true,
 ): { points: TrendPoint[]; isLoading: boolean } {
   const days = Math.max(1, Math.round((startOfDay(range.to) - startOfDay(range.from)) / DAY) + 1);
   const bucketDays = days <= 14 ? 1 : Math.ceil(days / 10);
@@ -49,7 +52,10 @@ export function useDashboardTrend(
     queries: buckets.map((b) => ({
       queryKey: ["owner", "dashboard", ymd(b.from), ymd(b.to), branchId ?? "all"],
       queryFn: () => fetchDashboard(b, branchId),
-      staleTime: 60_000,
+      enabled,
+      staleTime: 5 * 60_000,
+      gcTime: 10 * 60_000,
+      refetchOnWindowFocus: false,
     })),
   });
   return {
@@ -63,12 +69,15 @@ export function useDashboardTrend(
   };
 }
 
-export function useBranchDashboards(range: Range, branchIds: string[]) {
+export function useBranchDashboards(range: Range, branchIds: string[], enabled = true) {
   const queries = useQueries({
     queries: branchIds.map((id) => ({
       queryKey: ["owner", "dashboard", ymd(range.from), ymd(range.to), id],
       queryFn: () => fetchDashboard(range, id),
-      staleTime: 60_000,
+      enabled,
+      staleTime: 5 * 60_000,
+      gcTime: 10 * 60_000,
+      refetchOnWindowFocus: false,
     })),
   });
   return {

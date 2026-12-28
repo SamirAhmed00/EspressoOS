@@ -58,6 +58,50 @@ export async function listByBranches<T extends { branchId?: string }>(
   return per.flat();
 }
 
+/** Count pending orders across branches using PageSize=1 + IncludeTotalCount=true (avoids downloading full history). */
+export async function countPendingOrders(branchIds: string[]): Promise<number> {
+  if (branchIds.length === 0) return 0;
+  const counts = await Promise.all(
+    branchIds.map(async (branchId) => {
+      const data = await tapi<Page<OrderItem> | OrderItem[]>(
+        `/orders${qs({
+          BranchId: branchId,
+          Status: "Pending",
+          Page: 1,
+          PageSize: 1,
+          IncludeTotalCount: true,
+        })}`,
+      );
+      if (Array.isArray(data)) return data.filter((o) => isPendingOrder(o.status)).length;
+      return data.totalCount != null ? n(data.totalCount) : (data.items?.length ?? 0);
+    }),
+  );
+  return counts.reduce((sum, c) => sum + c, 0);
+}
+
+/** Fetch only the first page of recent orders per branch (for dashboard preview widgets). */
+export async function listRecentOrders(
+  branchIds: string[],
+  perBranch = 20,
+): Promise<OrderItem[]> {
+  if (branchIds.length === 0) return [];
+  const per = await Promise.all(
+    branchIds.map(async (branchId) => {
+      const data = await tapi<Page<OrderItem> | OrderItem[]>(
+        `/orders${qs({
+          BranchId: branchId,
+          Page: 1,
+          PageSize: perBranch,
+          IncludeTotalCount: false,
+        })}`,
+      );
+      const rows = Array.isArray(data) ? data : (data.items ?? []);
+      return rows.map((r) => ({ ...r, branchId: r.branchId ?? branchId }));
+    }),
+  );
+  return per.flat();
+}
+
 type QOpts<T> = Omit<UseQueryOptions<T, Error>, "queryKey" | "queryFn">;
 export function useTQuery<T>(key: unknown[], fn: () => Promise<T>, opts?: QOpts<T>) {
   return useQuery<T, Error>({

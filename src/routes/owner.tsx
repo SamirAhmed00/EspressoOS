@@ -23,12 +23,10 @@ import { RoleGate } from "@/components/app/RoleGate";
 import { BranchFilter } from "@/components/owner/BranchFilter";
 import { useOwnerScope } from "@/components/owner/scope";
 import {
-  isPendingOrder,
+  countPendingOrders,
   listAll,
-  listByBranches,
   statusKey,
   useTQuery,
-  type OrderItem,
 } from "@/components/owner/api";
 import { useI18n } from "@/lib/i18n";
 
@@ -58,9 +56,9 @@ function OwnerLayout() {
   const { t } = useI18n();
   const { cafeName, branchId, scopeBranchIds } = useOwnerScope();
   // Badges poll (realtime still in progress on the backend).
-  const ordersQ = useTQuery<OrderItem[]>(
-    ["owner", "orders", branchId ?? "all"],
-    () => listByBranches<OrderItem>("/orders", scopeBranchIds),
+  const pendingQ = useTQuery<number>(
+    ["owner", "orders-pending-count", branchId ?? "all"],
+    () => countPendingOrders(scopeBranchIds),
     { enabled: scopeBranchIds.length > 0, refetchInterval: 30_000 },
   );
   const alertsQ = useTQuery<AlertItem[]>(
@@ -72,7 +70,7 @@ function OwnerLayout() {
       }),
     { refetchInterval: 60_000 },
   );
-  const pending = (ordersQ.data ?? []).filter((o) => isPendingOrder(o.status)).length;
+  const pending = pendingQ.data ?? 0;
   const alerts = (alertsQ.data ?? []).filter((a) => statusKey(a.state) === "open").length;
   return (
     <RoleGate allow={["owner"]}>

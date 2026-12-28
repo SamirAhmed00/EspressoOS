@@ -41,9 +41,9 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { getSession } from "@/lib/api/client";
 import {
-  isPendingOrder,
+  countPendingOrders,
   listAll,
-  listByBranches,
+  listRecentOrders,
   n,
   qs,
   statusKey,
@@ -83,10 +83,11 @@ function OwnerDashboard() {
   );
   const dashQ = useDashboard(range, branchId);
   const prevQ = usePreviousDashboard(range, branchId);
-  const trend = useDashboardTrend(range, branchId);
+  const trend = useDashboardTrend(range, branchId, !dashQ.isLoading);
   const branchDash = useBranchDashboards(
     range,
     branches.map((b) => b.id),
+    !dashQ.isLoading,
   );
   const leakageQ = useTQuery<LeakageResponse>(
     ["owner", "leakage", ymd(range.from), ymd(range.to), branchId ?? "all"],
@@ -96,16 +97,24 @@ function OwnerDashboard() {
     ["owner", "insights", ymd(range.from), ymd(range.to), branchId ?? "all"],
     tget(`/insights${qs({ from: ymd(range.from), to: apiEndYmd(range), branchId })}`),
   );
-  const alertsQ = useTQuery<AlertRow[]>(["owner", "inventory-alerts", branchId ?? "all"], () =>
-    listAll<AlertRow>("/inventory/alerts", {
-      ...(branchId ? { BranchId: branchId } : {}),
-      State: "Open",
-    }),
+  const alertsQ = useTQuery<AlertRow[]>(
+    ["owner", "inventory-alerts", "open", branchId ?? "all"],
+    () =>
+      listAll<AlertRow>("/inventory/alerts", {
+        ...(branchId ? { BranchId: branchId } : {}),
+        State: "Open",
+      }),
+    { refetchInterval: 60_000 },
+  );
+  const pendingQ = useTQuery<number>(
+    ["owner", "orders-pending-count", branchId ?? "all"],
+    () => countPendingOrders(scopeBranchIds),
+    { enabled: scopeBranchIds.length > 0, refetchInterval: 30_000 },
   );
   const ordersQ = useTQuery<OrderItem[]>(
-    ["owner", "orders", branchId ?? "all"],
-    () => listByBranches<OrderItem>("/orders", scopeBranchIds),
-    { enabled: scopeBranchIds.length > 0, refetchInterval: 15_000 },
+    ["owner", "orders-recent", branchId ?? "all"],
+    () => listRecentOrders(scopeBranchIds, 20),
+    { enabled: scopeBranchIds.length > 0, refetchInterval: 30_000 },
   );
   const { money, num, pct, dayMonth, hourLabel, relative, date } = useI18n();
   const m = dashQ.data?.metrics;
@@ -140,7 +149,7 @@ function OwnerDashboard() {
     .slice()
     .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
     .slice(0, 8);
-  const pending = (ordersQ.data ?? []).filter((o) => isPendingOrder(o.status)).length;
+  const pending = pendingQ.data ?? 0;
 
   return (
     <>
