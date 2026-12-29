@@ -41,6 +41,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useI18n } from "@/lib/i18n";
+import { formatMinutes } from "@/lib/duration";
 import { tapi } from "@/lib/api/client";
 import {
   listAll,
@@ -276,10 +277,10 @@ function WifiPage() {
                 <ul className="divide-y divide-border">
                   {packages.map((p) => {
                     const active = statusKey(p.status) === "active";
-                    const hours =
-                      n(p.durationMinutes) >= 60
-                        ? `${Math.round(n(p.durationMinutes) / 60)} ${t("h", "ساعة")}`
-                        : `${n(p.durationMinutes)} ${t("min", "دقيقة")}`;
+                    const hours = formatMinutes(n(p.durationMinutes), {
+                      hour: t("h", "ساعة"),
+                      minute: t("min", "دقيقة"),
+                    });
                     return (
                       <li
                         key={p.id}

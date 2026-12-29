@@ -10,7 +10,6 @@ import {
   Trash2,
   Undo2,
 } from "lucide-react";
-import { toast } from "sonner";
 import { PageHeader, Section } from "@/components/app/PageHeader";
 import { Field } from "@/components/app/Field";
 import { StatusBadge } from "@/components/app/StatusBadge";
@@ -278,11 +277,13 @@ function BannerDialog({
   const { t } = useI18n();
   const [b, setB] = useState<Partial<Banner> | null>(null);
   const [image, setImage] = useState<File | null>(null);
+  const [imageErr, setImageErr] = useState("");
   const [err, setErr] = useState("");
   useEffect(() => {
     if (edit) {
       setB(edit.b);
       setImage(null);
+      setImageErr("");
       setErr("");
     }
   }, [edit]);
@@ -349,7 +350,7 @@ function BannerDialog({
               </Field>
             </div>
             {edit?.isNew && (
-              <Field label={t("Image", "الصورة")} hint="JPG / PNG / WebP">
+              <Field label={t("Image", "الصورة")} required error={imageErr} hint="JPG / PNG / WebP">
                 <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed p-3 text-sm text-muted-foreground hover:border-secondary">
                   <ImagePlus className="size-4" />
                   {image ? image.name : t("Choose an image", "اختر صورة")}
@@ -360,11 +361,12 @@ function BannerDialog({
                     onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (f && f.size > 5 * 1024 * 1024) {
-                        toast.error(
-                          t("Image must be under 5 MB.", "الصورة يجب أن تكون أقل من 5 ميجا."),
-                        );
+                        setImage(null);
+                        e.target.value = "";
+                        setImageErr(t("Image must be at most 5 MB.", "حجم الصورة يجب ألا يتجاوز 5 ميجا."));
                         return;
                       }
+                      setImageErr("");
                       setImage(f ?? null);
                     }}
                   />
@@ -392,6 +394,12 @@ function BannerDialog({
                 setErr(t("Title is required.", "العنوان مطلوب."));
                 return;
               }
+              if (edit?.isNew && !image) {
+                setImageErr(t("A banner image is required.", "صورة البانر مطلوبة."));
+                return;
+              }
+              setErr("");
+              setImageErr("");
               save.mutate(undefined, { onSuccess: onClose });
             }}
           >

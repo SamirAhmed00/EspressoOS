@@ -529,6 +529,7 @@ function MovementDialog({
   const [kind, setKind] = useState<string>("Waste");
   const [qty, setQty] = useState("");
   const [expiry, setExpiry] = useState("");
+  const [expiryErr, setExpiryErr] = useState("");
   const [reason, setReason] = useState("");
   const [err, setErr] = useState("");
   useEffect(() => {
@@ -536,6 +537,7 @@ function MovementDialog({
       setKind(action.kind === "receive" ? "receive" : action.kind);
       setQty("");
       setExpiry("");
+      setExpiryErr("");
       setReason("");
       setErr("");
     }
@@ -589,10 +591,15 @@ function MovementDialog({
       setErr(t("A reason is required.", "السبب مطلوب."));
       return;
     }
-    if (expiry && expiry < ymd(Date.now())) {
-      setErr(t("Expiry date is in the past.", "تاريخ الانتهاء في الماضي."));
+    if (kind === "receive" && action?.item.tracksExpiry && !expiry) {
+      setExpiryErr(t("An expiry date is required for this item.", "تاريخ الانتهاء مطلوب لهذا الصنف."));
       return;
     }
+    if (kind === "receive" && expiry && expiry < ymd(Date.now())) {
+      setExpiryErr(t("Expiry date is in the past.", "تاريخ الانتهاء في الماضي."));
+      return;
+    }
+    setExpiryErr("");
     setErr("");
     save.mutate(undefined, { onSuccess: onClose });
   };
@@ -637,9 +644,10 @@ function MovementDialog({
           {kind === "receive" && action?.item.tracksExpiry && (
             <Field
               label={t("Expiry date", "تاريخ الانتهاء")}
-              hint={t("Leave empty for no expiry date.", "اتركه فارغًا لعدم وجود تاريخ انتهاء.")}
+              required
+              error={expiryErr}
             >
-              <Input type="date" value={expiry} onChange={(e) => setExpiry(e.target.value)} />
+              <Input type="date" value={expiry} onChange={(e) => { setExpiry(e.target.value); setExpiryErr(""); }} />
             </Field>
           )}
           {kind !== "receive" && (

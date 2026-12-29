@@ -12,6 +12,7 @@ import { useStaffScope } from "@/components/staff/scope";
 import { staffApi, num, isToday, POLL_MS } from "@/components/staff/api";
 import { Input } from "@/components/ui/input";
 import { useI18n } from "@/lib/i18n";
+import { formatMinutes } from "@/lib/duration";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/staff/bills")({ component: () => <RoleGate allow={["captain"]}><Bills /></RoleGate> });
@@ -97,7 +98,7 @@ function Bills() {
           <Section title={t("WiFi token lookup", "البحث عن كود واي فاي")}>
             <div className="relative"><Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input dir="ltr" className="ps-9 font-mono uppercase" value={tok} onChange={(e) => setTok(e.target.value)} placeholder="ABCD1234" /></div>
             {tok.trim().length >= 4 && (found ? (
-              <div className="row-in mt-3 flex items-center gap-3 rounded-xl bg-tint p-3 text-sm"><Wifi className="size-5 text-secondary" /><div className="flex-1"><p className="font-semibold">{found.packageName} · #{num(found.orderNumber)}</p><p className="text-xs text-muted-foreground">{Math.round(num(found.durationMinutes) / 60)} {t("h", "ساعة")}{found.issuedAt ? ` · ${relative(found.issuedAt)}` : ""}</p></div><StatusBadge status={found.status.toLowerCase() === "released" ? "issued" : "pay_pending"} label={found.status} /></div>
+              <div className="row-in mt-3 flex items-center gap-3 rounded-xl bg-tint p-3 text-sm"><Wifi className="size-5 text-secondary" /><div className="flex-1"><p className="font-semibold">{found.packageName} · #{num(found.orderNumber)}</p><p className="text-xs text-muted-foreground">{formatMinutes(num(found.durationMinutes), { hour: t("h", "ساعة"), minute: t("min", "دقيقة") })}{found.issuedAt ? ` · ${relative(found.issuedAt)}` : ""}</p></div><StatusBadge status={found.status.toLowerCase() === "released" ? "issued" : "pay_pending"} label={found.status} /></div>
             ) : <p className="mt-3 text-sm text-muted-foreground">{issuedQ.isLoading ? t("Searching…", "جارٍ البحث…") : t("No token matches this code.", "لا يوجد كود مطابق.")}</p>)}
           </Section>
         </div>
